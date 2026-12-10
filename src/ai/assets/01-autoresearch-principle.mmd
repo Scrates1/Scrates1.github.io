@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph S1["阶段一：开跑前定一次标准与底线"]
+    direction LR
+    P1["1. 定测速标准<br/>[autoresearch-loop]<br/>定目标指标与护栏指标<br/>慢工程拆快测，锁文件哈希"]
+    P2["2. 定并发安全底线<br/>[formal-spec-guard]<br/>生成 .tla（1 秒 BFS + 自检）<br/>单测接断言与 JSON 轨迹核对"]
+  end
+  subgraph S2["阶段二：单 Agent 自动循环试错"]
+    direction TB
+    C1["① 查失败记录，每次改一处<br/>[autoresearch-loop]<br/>避开死路，单轮只改一个变量"]
+    C2["② 状态核对与单测<br/>[formal-spec-guard]<br/>导出每步 JSON 与 .tla 逐行核对<br/>跑模块不变式与并发压测"]
+    C3["③ 跑锁死的压测脚本<br/>[autoresearch-loop]<br/>防抖动采样 + 核对业务护栏指标"]
+    KEEP["提速且指标达标 → 提交保留<br/>git commit 存为新基线"]
+    REV["变慢或检查报错 → 自动回滚<br/>归档补丁与原因，恢复代码"]
+    C1 --> C2 --> C3
+    C2 -.检查不过.-> REV
+    C3 ==> KEEP
+    C3 --> REV
+    KEEP --> C1
+    REV -.下一轮.-> C1
+  end
+  S1 --> S2
+  class P1,C1,C3 object
+  class P2,C2 branch
+  class KEEP merge
+  class REV note

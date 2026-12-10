@@ -3,6 +3,7 @@ import { navbar } from "vuepress-theme-hope";
 // 各分类无 README.md，故 navbar 链到每类首篇文章，避免 404。
 export default navbar([
   "/",
+  { text: "AI 工程", link: "/ai/01-autoresearch-tla-formal-verification.html" },
   { text: "编译", link: "/compilation/03lexical_analysis.html" },
   { text: "静态分析", link: "/static-analysis/" },
   { text: "Java", link: "/java/01java_basic_knowledge.html" },

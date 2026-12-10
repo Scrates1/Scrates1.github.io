@@ -1,0 +1,18 @@
+flowchart TB
+  ROOT["tobi/dgx-station-autoresearch<br/>78 轮实验：保留 22 · 变慢丢弃 43 · 崩溃 13"]
+  subgraph RIGHT["右半边：约束机制（跨语言复用）"]
+    R1["机制一：固定基准循环<br/>锁死压测 · 第 0 层快测 + 全量终验<br/>提速才提交，失败记 Negatives 回滚"]
+    R2["机制二：TLA+ 状态机检查<br/>.tla 用 BFS 1 秒穷举所有并发顺序<br/>单测导出 JSON 逐行核对 + 断言"]
+    R1 --> R2
+  end
+  subgraph LEFT["左半边：专属引擎（绑定单机）"]
+    L1["crates/ 专属推理内核<br/>单台 GB300 定制 Rust + CUDA<br/>去掉跨显卡兼容层"]
+    L2["models/ 原版模型软链<br/>DeepSeek-V4.1-Flash 原生精度<br/>冷启动 5s · 383.9–434.1 tok/s"]
+    L1 --- L2
+  end
+  ROOT -.-> L1
+  ROOT ==> R1
+  class ROOT note
+  class L1,L2 aux
+  class R1 object
+  class R2 branch
