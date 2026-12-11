@@ -3,7 +3,7 @@ import navbar from "./navbar.js";
 import sidebar from "./sidebar.js";
 
 export default hopeTheme({
-  hostname: "https://Scrates1.github.io",
+  hostname: "https://scrates1.github.io",
 
   author: {
     name: "远起",
