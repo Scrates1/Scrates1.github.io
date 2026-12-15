@@ -1,0 +1,18 @@
+flowchart TD
+  C01[01 图定义与矩阵 P02-P10]:::statement --> C02[02 同构、子图与三次图 P11-P20]:::statement
+  C02 --> C03[03 路径、二分图与最短路 P21-P27]:::statement
+  C01 --> C04[04 欧拉迹与 Veblen 圈分解 P28-P31]:::branch
+  C02 --> C04
+  C02 --> C05[05 哈密顿图与 Petersen 图 P32-P38]:::branch
+  C03 --> C06[06 桥、树与 Prüfer 序列 P39-P46]:::statement
+  C02 --> C07[07 度序列、Havel-Hakimi 与图运算 P47-P55]:::object
+  C06 --> C07
+  C03 --> C08[08 离心率、割点与块分解 P56-P61]:::object
+  C06 --> C08
+  C03 --> C09[09 平面图欧拉公式与顶点着色 P62-P71]:::merge
+  C05 --> C09
+  C06 --> C09
+  C04 --> C10[10 完全图应用、自同构群与图同态 P72-P81]:::merge
+  C05 --> C10
+  C09 --> C10
+  C10 -.速查复盘.-> G99[99 中英术语词典与 25 定理速查]:::note

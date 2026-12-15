@@ -100,6 +100,9 @@ export default hopeTheme({
     imgMark: true,
     imgSize: true,
     mark: true,
+    math: {
+      type: "katex",
+    },
     sub: true,
     sup: true,
     tasklist: true,

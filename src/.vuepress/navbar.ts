@@ -6,6 +6,7 @@ export default navbar([
   { text: "AI 工程", link: "/ai/01-autoresearch-tla-formal-verification.html" },
   { text: "编译", link: "/compilation/03lexical_analysis.html" },
   { text: "静态分析", link: "/static-analysis/" },
+  { text: "图论", link: "/graph-theory/" },
   { text: "Java", link: "/java/01java_basic_knowledge.html" },
   {
     text: "更多",

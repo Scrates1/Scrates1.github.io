@@ -6,6 +6,7 @@ export default sidebar({
   "/ai/": "structure",
   "/compilation/": "structure",
   "/static-analysis/": "structure",
+  "/graph-theory/": "structure",
   "/java/": "structure",
   "/data/": "structure",
   "/operating_system/": "structure",
