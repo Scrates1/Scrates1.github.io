@@ -1,0 +1,6 @@
+flowchart TB
+  A((A)):::merge --- C((C)):::merge
+  C ~~~ B((B)):::branch
+  A --- B
+  A --- D((D)):::merge
+  D ~~~ B

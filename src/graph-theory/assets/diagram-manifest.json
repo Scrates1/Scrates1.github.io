@@ -1,3 +1,18 @@
 {
-  "00-series-roadmap": "overview"
+  "00-series-roadmap": "overview",
+  "01-first-handshake": "process",
+  "01-second-handshake": "process",
+  "01-five-handshakes": "process",
+  "01-named-handshakes": "process",
+  "01-parallel-handshakes": "process",
+  "01-triangle-tail": "process",
+  "01-five-path": "process",
+  "01-two-groups": "process",
+  "01-isolates": "process",
+  "01-pairs": "process",
+  "01-cycles": "process",
+  "01-bipartite": "process",
+  "01-degree-star": "process",
+  "01-degree-overflow": "process",
+  "01-one-loop": "process"
 }

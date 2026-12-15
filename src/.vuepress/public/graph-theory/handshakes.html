@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四个人的握手演示 · 图论第一篇伴读 · 远起</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f39;--teal:#006c63;--hot:#ac420e;--thin:#d5e1df;--light:#e2f4ee;--gold:#ffecd7}
+body{margin:0 auto;max-width:1060px;background:#f6f7f3;color:var(--ink);font:17px/1.72 system-ui,"Noto Sans CJK SC",sans-serif;padding:clamp(16px,4vw,48px) 20px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header span, small{font-size:14px;color:#506670}
+button{font:inherit;font-weight:600;background:#fff;border:1px solid var(--thin);border-radius:10px;padding:9px 16px;line-height:1.5;cursor:pointer;color:var(--teal)}
+button:hover{background:var(--light)}
+button:focus-visible,summary:focus-visible{outline:3px solid #de7946;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:5px}
+nav button,.tabs button{font-size:15px;padding:8px 14px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+h1{font-size:clamp(25px,4.2vw,36px);line-height:1.32;letter-spacing:-.03em;margin:28px 0 10px}
+h2{font-size:20px;margin:0 0 10px}
+p{margin:5px 0 14px}
+b{color:var(--teal)}
+.wrap{display:grid;grid-template-columns: minmax(280px,4fr) minmax(375px,5fr);align-items:start;gap:28px;background:white;padding:26px;border:1px solid var(--thin);border-radius:20px;margin:20px 0}
+#figure{background:#f3f8f7;border-radius:14px;text-align:center;padding:14px 10px}
+svg{width:100%;max-width:365px;display:block;margin:auto}
+line{stroke:var(--teal);stroke-width:4;stroke-linecap:round}
+line.hi{stroke:#d75c1d;stroke-width:6}
+svg text{fill:var(--ink);text-anchor:middle;font-size:17px;font-weight:600}
+svg .weight{font-size:18px;fill:var(--teal)}
+svg .hi{fill:var(--hot)}
+table{width:100%;font-size:16px;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0 14px}
+th,td{padding:8px 5px;border-bottom:1px solid #dfe8e7}
+thead{font-size:15px;color:#4a6366}
+tfoot{color:var(--teal);font-weight:700}
+.hi,.hi b{color:var(--hot);font-weight:700}
+tr.hi,td.hi{background:var(--gold)}
+.pair{display:flex;gap:8px;margin-top:12px}
+.pair>div{background:#fff;border:1px solid #e1eceb;padding:9px 6px;flex:1;border-radius:10px}
+.pair span{display:block;font-size:14px}
+.pair strong{font-size:26px;color:var(--teal)}
+.note{background:#eff8f5;padding:12px 16px;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;margin:12px 0}
+.math{font-size:clamp(19px,3.2vw,24px);letter-spacing:.01em;font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details{border-top:1px solid var(--thin);padding-top:10px;margin-top:14px}
+details p{margin:10px 0 0}
+footer{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.go{background:var(--teal);color:#fff;border-color:var(--teal)}
+.go:hover{background:#004f48}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#intro{margin-bottom:14px}
+@media(max-width:750px){
+ body{padding:16px 13px;font-size:16px}nav{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ nav button,.tabs button{padding:7px 9px;font-size:14px}
+ .wrap{grid-template-columns:1fr;padding:14px;gap:17px;margin:12px 0}
+ #figure{padding:8px}svg{max-height:210px}.pair{margin-top:3px}.pair strong{font-size:22px}.pair>div{padding:3px}
+ h1{margin-top:20px}h2{font-size:18px}th,td{padding:6px 3px}
+ footer button{padding:10px;font-size:15px}.go{flex:1}footer{gap:7px}
+}
+header a{font-size:15px;color:var(--teal);text-underline-offset:4px}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#ebe4d6;--teal:#a3c9b3;--hot:#f0b58c;--thin:#51483e;--light:#273a31;--gold:#422e23}
+ body{background:#1c1a17}
+ button,.wrap,.pair>div{background:#25221e;border-color:var(--thin)}
+ #figure,.note{background:#243028}
+ th,td{border-color:var(--thin)}
+ thead,header span{color:var(--ink)}
+ button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#1c1a17}
+ .go{background:#285c4c;color:white}
+ svg circle{fill:#25221e}
+ svg circle[fill="#ffecd7"]{fill:var(--gold)}
+ svg circle[fill="#dbe9fb"]{fill:#273d57}
+ svg circle[fill="#dfefe5"]{fill:#375443}
+ svg circle[stroke="#006c63"]{stroke:var(--teal)}
+}
+</style>
+<header><a id="return" href="./01-handshaking.html">← 回到第一篇伴读</a><nav aria-label="选择内容"></nav></header>
+<main aria-live="polite">
+<h1 id="title"></h1><p id="intro"></p>
+<div id="options" class="tabs"></div>
+<div class="wrap"><div id="figure"></div><section id="explain"></section></div>
+</main>
+<footer><button id="back">上一步</button><button id="next" class="go"></button></footer>
+<script>
+const el=id=>document.getElementById(id)
+const people=[1,2,3,4], edges=['12','23','34','14','24','13'], labels='abcdef'
+const chapters=['1　握手定理','2　奇数和偶数','3　两张表','4　五道题']
+let tab=0,stage=1,diagonal=true,table=0,q=0
+const pos=[[72,62],[288,62],[288,212],[72,212]]
+const tag=[[180,62],[288,137],[180,212],[72,137],[180,137],[180,137]]
+const draw=(ids,hot,groups=false)=>{
+ const lines=ids.map(i=>{let [a,b]=edges[i].split('').map(n=>pos[n-1])
+ return '<line class="'+(i===hot?'hi':'')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'}).join('')
+ const names=tab===2?ids.map(i=>'<g transform="translate('+tag[i]+')"><circle r="15" fill="#f3f8f7"/><text y="5" class="'+(i===hot?'hi':'')+'">'+labels[i]+'</text></g>').join(''):''
+ const deg=people.map(n=>ids.filter(i=>edges[i].includes(n)).length)
+ const circles=people.map((n,j)=>{
+ const [x,y]=pos[j],active=hot!=null && edges[hot].includes(n),fill=active?'#ffecd7':groups?(j%2?'#dbe9fb':'#dfefe5'):'#fff'
+ return '<g transform="translate('+x+','+y+')"><circle r="28" fill="'+fill+'" stroke="'+(active?'#d75c1d':'#006c63')+'" stroke-width="2.5"/><text y="6">'+n+' 号</text><text class="weight '+(active?'hi':'')+'" y="'+(y<100?-39:51)+'">'+(groups?(j%2?'Y 组 · ':'X 组 · '):'')+deg[j]+' 次</text></g>'}).join('')
+ el('figure').innerHTML='<svg viewBox="0 0 360 276" role="img" aria-label="握手的双方分别是 '+ids.map(i=>edges[i].split('').join('号和')+'号').join('、')+'">'+lines+names+circles+'</svg><div class="pair"><div><span>实际握手（边数）</span><strong>'+ids.length+'</strong></div><div><span>报数之和（度数和）</span><strong>'+deg.reduce((a,b)=>a+b,0)+'</strong></div></div>'
+ return deg
+}
+const note=t=>'<div class="note">'+t+'</div>'
+const fold=(title,text)=>'<details><summary>'+title+'</summary><p>'+text+'</p></details>'
+const math=s=>'<div class="math">'+s+'</div>'
+const button=(id,text,f,active=false)=>{let b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',active);b.onclick=()=>{f();render()};el(id).append(b)}
+const head=(t,s)=>{el('title').textContent=t;el('intro').textContent=s}
+const toggle=()=>button('options',diagonal?'拿掉 2 — 4 这条边':'放回 2 — 4 这条边',()=>diagonal=!diagonal)
+const go=(t)=>{tab=t;stage=1;diagonal=true;table=0;q=0}
+const next=(label,action)=>{el('next').textContent=label;el('next').onclick=()=>{action();render()}}
+function render(){
+ el('return').hash=['一、握手定理到底在说什么','三、为什么奇度顶点的个数一定是偶数',table?'五、关联矩阵又是什么':'四、邻接矩阵是什么','六、后面的五道习题究竟想考什么'][tab]
+ el('options').replaceChildren()
+ const nav=document.querySelector('nav')
+ nav.replaceChildren()
+ chapters.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',tab===i);b.onclick=()=>{go(i);render()};nav.append(b)})
+ el('back').textContent='上一步'
+ let content=''
+ if(tab===0){
+ const ids=[0,1,2,3,4].slice(0,stage), hot=stage-1, [a,b]=edges[hot],d=draw(ids,hot)
+ head(['','握一次手，为什么记了两笔？','握了两次手，为什么加起来是 4？','换了一对人，规律变了吗？','四个人围成一圈','这就是第一篇第七节的图'][stage],(stage===1?'四个人在场，只有 1 号和 2 号握了一次手。':'刚刚，'+a+' 号和 '+b+' 号握了一次手。')+' 橙色标出了这一次握手和记下它的两个人。')
+ content='<h2>问每个人自己握了几次手</h2><table><thead><tr><th>谁在报数</th><th>和谁握过手</th><th>自己报几次</th></tr></thead><tbody>'+people.map((n,j)=>{
+ const list=ids.map(i=>edges[i]).filter(s=>s.includes(n)).map(s=>s.replace(n,'')+' 号')
+ return '<tr class="'+(edges[hot].includes(n)?'hi':'')+'"><th>'+n+' 号</th><td>'+(list.join('、')||'还没有')+'</td><td>'+d[j]+'</td></tr>'}).join('')+'</tbody></table>'
+ content+=math(d.join(' + ')+' = '+2*stage)+note(['','你只看到 <b>1 次</b>握手。1 号说“我握了 1 次”，2 号也说“我握了 1 次”。这两笔记的是<b>同一件事</b>。','2 号先和 1 号握手，又和 3 号握手，所以报 2。新握一次手，2 号和 3 号各多报 1 次，总数就多了 2。','和上一步比，只有 3 号和 4 号的报数各加了 1。每次都是两个人参与，所以每握一次手，总数都加 2。图里的一条线叫作一条边，线的两头各记一次。','每个人都握过两次手，四个人一共报了 8 次。要算真实的握手次数，把 8 除以 2 就得到 4。','每个人报的次数叫这个点的<b>度数</b>。每条边有两个端点，所以五条边在所有人的记录里一共出现 10 次。'][stage])
+ content+=fold('把握手定理的公式读成一句话','<b>∑<sub>v∈V</sub> deg(v) = 2 × |E|</b><br>v 是某个人，deg(v) 是这个人报的数。∑ 表示把所有人的报数相加，|E| 表示实际握手次数。<br>所以整句读作“所有人的报数加起来，等于实际握手次数的两倍”。')
+ if(stage<5) next('下一次由 '+edges[stage][0]+' 号和 '+edges[stage][1]+' 号握手 →',()=>stage++)
+ else next('接着看奇数和偶数 →',()=>go(1))
+ el('back').hidden=stage===1
+ }else if(tab===1){
+ head('哪些人报了奇数？','奇度顶点就是报数为奇数的人。先找出这些人，再数一共有几人。')
+ toggle()
+ const d=draw(diagonal?[0,1,2,3,4]:[0,1,2,3],diagonal?4:null)
+ content=math(d.join(' + ')+' = '+(diagonal?10:8))+'<p>'+(diagonal?'2 号和 4 号都报了 3，所以有 <b>2 个人</b>报了奇数。':'四人都报了 2，所以有 <b>0 个人</b>报了奇数。0 也是偶数。')+'</p>'
+ content+=note('把每个人的记录两笔两笔配好。报偶数的人刚好配完，报奇数的人各剩一笔。')+'<p>原来的总笔数是偶数，每配一对就去掉 2 笔，所以剩下的笔数仍是偶数。每个报奇数的人恰好剩一笔，所以这样的人一定有偶数个。</p>'
+ content+=fold('可能有 4 个人都报奇数吗？','可以。只让 1 号分别和其余三人各握一次手，四人报 3、1、1、1。总和为 6，有 4 个人报了奇数。')
+ next('试着把图填进表里 →',()=>go(2))
+ }else if(tab===2){
+ const ids=diagonal?[0,1,2,3,4]:[0,1,2,3],d=draw(ids,diagonal?4:null)
+ head(table?'关联矩阵里，哪两个人握了这次手？':'邻接矩阵里，谁和谁握过手？','先找第 2 行。你可以试着拿掉或放回斜边，观察第 2 行和第 4 行怎么变。')
+ button('options','邻接矩阵',()=>table=0,!table)
+ button('options','关联矩阵',()=>table=1,!!table)
+ toggle()
+ let cols=table?ids.map(i=>labels[i]):people
+ content='<h2>'+(table?'每一列是一次握手':'每一列是一个人')+'</h2><table><thead><tr><th>人</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'<th>和</th></tr></thead><tbody>'
+ people.forEach((n,j)=>{
+ content+='<tr><th>'+n+'</th>'+cols.map((c,k)=>{
+ const marked=table?c==='e'&&[2,4].includes(n):(n===2&&c===4)||(n===4&&c===2)
+ const val=table?edges[ids[k]].includes(n):ids.some(i=>edges[i].includes(n)&&edges[i].includes(c)&&c!==n)
+ return '<td class="'+(marked?'hi':'')+'">'+Number(val)+'</td>'}).join('')+'<td><b>'+d[j]+'</b></td></tr>'
+ })
+ content+='</tbody>'+(table?'<tfoot><tr><th>和</th>'+ids.map(()=>'<td>2</td>').join('')+'<td>'+ids.length*2+'</td></tr></tfoot>':'')+'</table>'
+ content+=table?note(diagonal?'斜边叫 e。顺着 e 列往下看，只有 2 号和 4 号那两格是 1。这一列就是一次握手的两笔记录。':'拿掉斜边后，整列 e 也跟着消失。四列各有两个 1，一共 8 个。')+'<p>横着加，每行得到一个人的度数。竖着加，每列得到 2。两种办法数的是表里同一批 1，这又证明了握手定理。</p>'+fold('原文还提到自环，为什么要填 2？','把边想成一根绳子，一根绳子有两个头。自环就是把两个头都系在同一个点上。按第一篇的约定，这个点在这一列记 2，其他点记 0。整列加起来仍是 2。'):note(diagonal?'2 号和 1、3、4 号握过手，在第 2 行的对应位置填 1。自己不和自己握手，所以第 2 行第 2 列填 0。':'斜边一去掉，第 2 行第 4 列和第 4 行第 2 列都变成 0。2 号、4 号各少了一个邻居。')+'<p>如果 2 号和 4 号握过手，4 号当然也和 2 号握过手。所以沿左上到右下的斜线对折，两半完全重合。</p>'
+ if(!table)next('换成关联矩阵 →',()=>table=1)
+ else next('用这张图做五道题 →',()=>go(3))
+ }else{
+ head('五道题，换着用这四个点','每题从第一篇的四点图出发，增删几条边。先看图想一想，再展开答案。')
+ ;['最多几条边','交替分组','每点度相同','分组数边','两段路拼接'].forEach((t,i)=>button('options',(i+1)+' '+t,()=>q=i,i===q))
+ const diagrams=[[0,1,2,3,4,5],[0,1,2],[0,1,2,3],[0,1,2],[0,1,2,4]]
+ draw(diagrams[q],q===0?5:null,q===1||q===3)
+ const tasks=[
+ ['四个人最多握几次手？','每两个人最多握一次。给原图补上 1 和 3 之间的边。两条斜线交叉的地方没有标点，所以仍是 4 个人。','每个人最多和另外 3 个人握手，四个人最多报 12 次。每次握手记两笔，实际最多 6 次。','换成 n 个人，每人最多报 n−1 次，实际最多 n(n−1)/2 次。每一对人都握过手时才能达到上限。'],
+ ['为什么一条路总能分成两组？','拿掉 1—4 和 2—4，得到 1—2—3—4。要求每条边都跨组。','沿着路依次分去 X、Y、X、Y。1 和 3 同组，2 和 4 同组。每条边两头的组别都不一样。','路再长也照样轮流分。第 1、3、5… 个点在 X，第 2、4、6… 个点在 Y。哪怕只有一个点，也没有同组的边。这就是二分图。'],
+ ['如果每个人恰好握了两次手呢？','拿掉斜边，剩一个四边形。所有点度数都相同，叫正则图。这张图是 2-正则图。','从 1 走到 2，再沿没走过的边走。中途每个点都只有一条新边可走。点数有限，迟早要回到走过的点。','中途的点已经用过一进一出两条边，再从新边回来就需要第 3 条边。于是只能回到起点。圈上的点都没空位再接别的点，所以图由一个或多个互不相连的圈组成。每点度为 0 时只剩孤立点，度为 1 时则两两配对。'],
+ ['为什么只数一组，就数完了所有边？','回到 1—2—3—4。X 组有 1、3 号，Y 组有 2、4 号。','X 组报 1+2=3，Y 组报 2+1=3。每条边都在 X 组留下恰好一笔，也在 Y 组留下恰好一笔。','只数任意一组，每条边恰好数了一次。两组的度数和都等于边数。若每个人都报同一个正数，两组人数也必须相同。'],
+ ['两段各走两步，能拼成一条四步的路吗？','从原图只拿掉 1—4。这里规定“路”不能重复经过同一个点，长度按走过的边数计算。','从 1 到 3 走 1 → 2 → 3，从 3 到 2 走 3 → 4 → 2。拼起来是 1 → <span class="hi">2</span> → 3 → 4 → <span class="hi">2</span>。2 号出现了两次！','这四步是一段途径，允许重复点。要找一条从 1 到 2 的路，1 号唯一的邻居就是 2 号。第一步已经到达终点，再绕回来就会重复 2 号。唯一的路只有 1 步，是奇数。']
+ ]
+ const [title,body,answer,rule]=tasks[q]
+ content='<h2>'+title+'</h2><p>'+body+'</p>'+fold('展开答案和理由',answer+note(rule))
+ if(q<4)next('下一题 →',()=>q++)
+ else next('回到第一次握手',()=>go(0))
+ }
+ el('explain').innerHTML=content
+ if(tab!==0)el('back').hidden=false
+}
+el('back').onclick=()=>{
+ if(tab===0)stage=Math.max(1,stage-1)
+ else if(tab===1){go(0);stage=5}
+ else if(tab===2&&table===1)table=0
+ else if(tab===3&&q>0)q--
+ else if(tab===3){go(2);table=1}
+ else go(tab-1)
+ render()
+}
+if(location.hash==='#matrices')go(2)
+if(location.hash==='#exercises')go(3)
+render()
+</script></html>

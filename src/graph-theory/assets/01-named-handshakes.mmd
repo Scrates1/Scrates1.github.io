@@ -1,0 +1,6 @@
+flowchart TB
+  P2((2)):::branch ---|a| P1((1)):::statement
+  P1 ---|d| P4((4)):::branch
+  P2 ---|e| P4
+  P2 ---|b| P3((3)):::statement
+  P3 ---|c| P4
